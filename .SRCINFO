@@ -1,10 +1,9 @@
-pkgbase = karere-git
+pkgbase = karere
 	pkgdesc = A fast, native WhatsApp client for Linux with GTK4/LibAdwaita (v4 CEF build)
-	pkgver = 4.7.1.r1.gf606b78
+	pkgver = 4.7.1
 	pkgrel = 1
 	url = https://github.com/tobagin/karere
 	arch = x86_64
-	arch = aarch64
 	license = GPL-3.0-or-later
 	makedepends = git
 	makedepends = rust
@@ -42,13 +41,14 @@ pkgbase = karere-git
 	depends = libglvnd
 	depends = systemd-libs
 	depends = at-spi2-core
-	provides = karere
-	conflicts = karere
+	conflicts = karere-git
+	conflicts = karere-bin
 	noextract = cef_binary_156.0.31+ge603d97+chromium-156.0.8078.100_linux64_minimal.zip
 	options = !lto
-	source = karere::git+https://github.com/tobagin/karere.git
+	options = !debug
+	source = karere::git+https://github.com/tobagin/karere.git#commit=0055534d0e8ce766bf25071cfe679b8d13e70b7c
 	source = cef_binary_156.0.31+ge603d97+chromium-156.0.8078.100_linux64_minimal.zip::https://github.com/tobagin/karere/releases/download/cef-156.0.31-proprietary-codecs/cef_binary_156.0.31%2Bge603d97%2Bchromium-156.0.8078.100_linux64_minimal.zip
 	sha256sums = SKIP
 	sha256sums = 7b4634eed06ff6a808eea3d2590b5ef0b914364077b44dbcfc6558a5de76fbbc
 
-pkgname = karere-git
+pkgname = karere
