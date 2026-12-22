@@ -1,7 +1,7 @@
 # Maintainer: MicLeh <micleh at proton dot me>
 
 pkgname=karere-git
-pkgver=4.5.0.r1.g988485d
+pkgver=4.7.1.r1.gf606b78
 pkgrel=1
 pkgdesc="A fast, native WhatsApp client for Linux with GTK4/LibAdwaita (v4 CEF build)"
 url="https://github.com/tobagin/karere"
@@ -58,14 +58,14 @@ options=('!lto')
 # `cef-<cef-version>-proprietary-codecs[-N]` tag. prepare() stops the build when
 # they no longer match (the app would otherwise crash at start with
 # "unsupported CEF API version").
-_cef_ver="156.0.26+g8ea0c73+chromium-156.0.8078.88"
-_cef_tag="cef-156.0.26-proprietary-codecs-2"
+_cef_ver="156.0.31+ge603d97+chromium-156.0.8078.100"
+_cef_tag="cef-156.0.31-proprietary-codecs"
 if [[ "$CARCH" == "x86_64" ]]; then
   _cef_platform="linux64"
-  _cef_sha256="027473508ec25227972a8bc9182b15723f98cfa2e301746f8e2224c6a58517d5"
+  _cef_sha256="7b4634eed06ff6a808eea3d2590b5ef0b914364077b44dbcfc6558a5de76fbbc"
 elif [[ "$CARCH" == "aarch64" ]]; then
   _cef_platform="linuxarm64"
-  _cef_sha256="9dd971ca62b3282b8b6b55da6490b5676550e6b6a25039c599cce9e69f4ccb76"
+  _cef_sha256="c1c105c94447a86d872b821f62fd52f51b2902a3ade881da57b86b93f226b692"
 else
   _cef_platform=""
   _cef_sha256=""
