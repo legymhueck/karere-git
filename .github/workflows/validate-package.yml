@@ -22,6 +22,6 @@ jobs:
               su builder -s /bin/bash -c '"'"'
                 makepkg --printsrcinfo > /tmp/.SRCINFO
                 diff -u .SRCINFO /tmp/.SRCINFO
-                shellcheck --severity=error PKGBUILD
+                shellcheck --severity=error --exclude=SC2148 PKGBUILD
               '"'"'
             '
