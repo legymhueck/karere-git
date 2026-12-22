@@ -1,0 +1,27 @@
+name: Validate package
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate PKGBUILD and .SRCINFO
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/repo" \
+            -w /repo \
+            archlinux:latest \
+            bash -euxo pipefail -c '
+              pacman -Syu --noconfirm --needed base-devel shellcheck shadow
+              useradd --create-home builder
+              chown -R builder:builder /repo
+              su builder -s /bin/bash -c '"'"'
+                makepkg --printsrcinfo > /tmp/.SRCINFO
+                diff -u .SRCINFO /tmp/.SRCINFO
+                shellcheck --severity=error PKGBUILD
+              '"'"'
+            '
